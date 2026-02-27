@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coding Conversation Overlay</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        background: transparent;
+      }
+
+      .panel {
+        margin: 10px;
+        border-radius: 16px;
+        background: rgba(18, 20, 25, 0.86);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(8px);
+        color: #e8eef5;
+        padding: 14px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: 14px;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .tiny {
+        color: #9caac2;
+        font-size: 11px;
+      }
+
+      .actions {
+        display: grid;
+        gap: 8px;
+        grid-template-columns: 1fr 1fr;
+        margin-bottom: 10px;
+      }
+
+      button,
+      select {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.08);
+        color: #eff5ff;
+        border-radius: 9px;
+        padding: 8px;
+        font-size: 12px;
+      }
+
+      button:hover {
+        background: rgba(255, 255, 255, 0.16);
+        cursor: pointer;
+      }
+
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 120px;
+        border-radius: 9px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(4, 8, 14, 0.55);
+        color: #eff5ff;
+        padding: 10px;
+        resize: vertical;
+        margin: 8px 0 12px;
+        font-size: 12px;
+      }
+
+      .suggestions {
+        display: grid;
+        gap: 8px;
+      }
+
+      .reply {
+        font-size: 12px;
+        line-height: 1.4;
+        border-radius: 9px;
+        border: 1px solid rgba(127, 176, 255, 0.3);
+        background: rgba(58, 103, 190, 0.17);
+        padding: 8px;
+      }
+
+      .reply button {
+        margin-top: 6px;
+        width: 100%;
+      }
+
+      .status {
+        font-size: 11px;
+        color: #9db9dd;
+        margin-bottom: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="panel">
+      <h1>
+        <span>Conversation Copilot</span>
+        <span class="tiny">Auto listen + auto replies</span>
+      </h1>
+
+      <div class="actions">
+        <button id="startBtn">Start Listening</button>
+        <button id="stopBtn">Stop</button>
+      </div>
+
+      <div class="actions">
+        <select id="toneSelect">
+          <option value="friendly">Friendly</option>
+          <option value="concise">Concise</option>
+          <option value="deep">Deep Technical</option>
+        </select>
+        <button id="clearBtn">Clear Transcript</button>
+      </div>
+
+      <div class="status" id="status">Initializing...</div>
+      <label class="tiny" for="transcript">Live transcript</label>
+      <textarea id="transcript" placeholder="Speech transcript appears here..."></textarea>
+
+      <div class="tiny">Suggested replies (auto-updated)</div>
+      <div class="suggestions" id="suggestions"></div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
